@@ -1,0 +1,25 @@
+name: Sync Markets & Odds
+
+on:
+  schedule:
+    - cron: "*/15 * * * *" # Every 15 minutes
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync fixtures
+        run: curl -X POST https://txfun.vercel.app/api/sync
+
+      - name: Update fixtures
+        run: curl -X PUT https://txfun.vercel.app/api/sync
+
+      - name: Sync odds
+        run: curl -X POST https://txfun.vercel.app/api/sync/odds
+
+      - name: Fix draws
+        run: curl -s -X POST https://txfun.vercel.app/api/sync/fix-draws
+
+      - name: Settle markets
+        run: curl -X POST https://txfun.vercel.app/api/cron/settle-markets

@@ -1,0 +1,57 @@
+# Editor and OS files
+*~
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*.log
+
+# Dependencies
+node_modules/
+
+# Production
+.next/
+.next/
+out/
+
+# Environment variables
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+
+# Testing
+__tests__/coverage/
+*.nyc_output/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Cache
+.cache/
+.parcel-cache/
+
+# Temporary files
+tmp/
+temp/
+
+# TypeScript
+*.tsbuildinfo
+
+# Supabase
+supabase/.temp/
+supabase/.supabase/
+supabase/functions/.supabase/
+
+# Anchor/Solana
+target/
+.docker/
+
+# Misc
+.vercel
+*.key
+*.pem
